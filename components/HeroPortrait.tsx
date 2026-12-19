@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { playSound } from "@/lib/sound";
 
 /**
  * His photo in the circle. Clicking it pops one short word out of the circle
@@ -22,6 +23,7 @@ export function HeroPortrait({ src, alt, shape = "circle" }: { src: string; alt:
     const now = Date.now();
     if (now - lastPop.current < 900) return;
     lastPop.current = now;
+    playSound("pop");
     setCount((n) => n + 1);
     if (clear.current) clearTimeout(clear.current);
     clear.current = setTimeout(() => setCount(0), 1700);

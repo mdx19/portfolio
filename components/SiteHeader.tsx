@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav, site } from "@/content/site";
+import { SoundToggle } from "./SoundToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 function isActive(pathname: string, href: string): boolean {
@@ -35,6 +36,7 @@ export function SiteHeader() {
         <a href={site.resumePath} download>
           Resume
         </a>
+        <SoundToggle />
         <ThemeToggle />
       </nav>
     </header>
