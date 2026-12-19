@@ -15,8 +15,8 @@ export function SiteHeader() {
 
   return (
     <header className="topbar">
-      <Link className="mark" href="/" aria-label="Madhav Chotaliya, home">
-        {site.initials}
+      <Link className="mark" href="/">
+        <img src="/avatar.webp" alt="Madhav Chotaliya" width={40} height={40} />
       </Link>
       <nav className="topnav" aria-label="Main">
         {nav.map((item) => (
