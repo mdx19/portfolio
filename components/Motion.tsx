@@ -3,105 +3,94 @@
 import { useEffect } from "react";
 
 /**
- * The motion pass, in one place.
+ * Scroll reveals, built so the page can never end up blank.
  *
- * Three things, all of them small:
- *  1. Sections rise and fade in once, as they come into view.
- *  2. The hero band drifts a few pixels as the page scrolls (the text above it
- *     never moves).
- *  3. Nothing here runs at all when the visitor asks for reduced motion, and
- *     it stops if they flip the setting mid-visit.
- *
- * Elements are marked with data-reveal. They are only hidden once this file
- * has run and confirmed motion is welcome, so with JavaScript off, or with
- * reduced motion on, everything is simply visible from the start.
+ * Nothing is hidden in the HTML or the CSS: content is visible by default.
+ * This file only hides an item at the moment it decides to animate it, and it
+ * has three separate ways back to visible:
+ *   1. the IntersectionObserver,
+ *   2. a plain scroll check, in case the observer never fires,
+ *   3. a hard timer: if nothing has been revealed 1.5s after load, everything
+ *      is shown at once.
+ * With reduced motion, or with JavaScript off, none of this runs at all.
  */
 export function Motion() {
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const root = document.body;
+    if (query.matches) return;
+
     const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     const band = document.querySelector<HTMLElement>(".hero-band img");
 
-    let observer: IntersectionObserver | null = null;
-    let frame = 0;
+    const hidden = items.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.92);
+    hidden.forEach((el) => {
+      el.dataset.hidden = "";
+    });
 
-    const clearBand = () => {
-      if (band) band.style.transform = "";
+    let fired = false;
+    const reveal = (el: HTMLElement, delay = 0) => {
+      if (!el.hasAttribute("data-hidden")) return;
+      el.style.transitionDelay = `${delay}ms`;
+      el.removeAttribute("data-hidden");
+      el.classList.add("is-in");
+      fired = true;
     };
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          const siblings = el.parentElement
+            ? Array.from(el.parentElement.querySelectorAll<HTMLElement>("[data-reveal]"))
+            : [];
+          const index = Math.max(0, siblings.indexOf(el));
+          reveal(el, Math.min(index, 4) * 85);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
+    );
+    hidden.forEach((el) => observer.observe(el));
+
     const onScroll = () => {
+      for (const el of hidden) {
+        if (!el.hasAttribute("data-hidden")) continue;
+        const box = el.getBoundingClientRect();
+        if (box.top < window.innerHeight * 0.94 && box.bottom > 0) reveal(el);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // The hard fallback: if the observer has not revealed a single thing by
+    // now, stop hiding anything.
+    const failsafe = window.setTimeout(() => {
+      if (fired) return;
+      for (const el of hidden) reveal(el);
+    }, 1500);
+
+    let frame = 0;
+    const onBand = () => {
       if (!band || frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
         const y = window.scrollY;
         if (y > window.innerHeight * 1.5) {
-          clearBand();
+          band.style.transform = "";
           return;
         }
-        // A few pixels only, and the image is scaled up slightly so the drift
-        // never exposes an edge.
         const shift = Math.max(-2, Math.min(9, y * 0.045));
         band.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0) scale(1.06)`;
       });
     };
-
-    const start = () => {
-      root.classList.add("reveal-ready");
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const el = entry.target as HTMLElement;
-            const parent = el.parentElement;
-            const siblings = parent
-              ? Array.from(parent.querySelectorAll<HTMLElement>("[data-reveal]"))
-              : [];
-            const index = Math.max(0, siblings.indexOf(el));
-            el.style.transitionDelay = `${Math.min(index, 4) * 85}ms`;
-            el.classList.add("is-in");
-            observer?.unobserve(el);
-          }
-        },
-        { threshold: 0, rootMargin: "0px 0px -10% 0px" },
-      );
-
-      for (const el of items) {
-        // Anything already at or above the fold shows straight away, so a
-        // reload halfway down the page never leaves a blank section.
-        const box = el.getBoundingClientRect();
-        if (box.top < window.innerHeight * 0.92) {
-          el.classList.add("is-in");
-          continue;
-        }
-        observer.observe(el);
-      }
-
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    };
-
-    const stop = () => {
-      root.classList.remove("reveal-ready");
-      observer?.disconnect();
-      observer = null;
-      window.removeEventListener("scroll", onScroll);
-      for (const el of items) {
-        el.style.transitionDelay = "";
-        el.classList.remove("is-in");
-      }
-      clearBand();
-    };
-
-    if (!query.matches) start();
-    const onChange = () => (query.matches ? stop() : start());
-    query.addEventListener("change", onChange);
+    window.addEventListener("scroll", onBand, { passive: true });
+    onBand();
 
     return () => {
-      query.removeEventListener("change", onChange);
+      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
-      observer?.disconnect();
+      window.removeEventListener("scroll", onBand);
+      window.clearTimeout(failsafe);
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);

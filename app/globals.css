@@ -1507,17 +1507,16 @@ a:hover {
    added once the browser has confirmed motion is welcome.
    ========================================================================== */
 
-body.reveal-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(26px);
+[data-reveal] {
   transition:
     opacity 0.68s cubic-bezier(0.22, 0.61, 0.36, 1),
     transform 0.68s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-body.reveal-ready [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
+/* Only ever set by the motion script, once it has decided to animate. */
+[data-reveal][data-hidden] {
+  opacity: 0;
+  transform: translateY(26px);
 }
 
 /* Cards lift a few pixels and take a faint edge glow on hover. */
@@ -1532,8 +1531,8 @@ body.reveal-ready [data-reveal].is-in {
 
 .card:hover,
 .card:focus-within,
-body.reveal-ready .card.is-in:hover,
-body.reveal-ready .card.is-in:focus-within {
+.card:hover,
+.card:focus-within {
   transform: translateY(-3px);
   box-shadow: var(--card-glow);
 }
@@ -1584,7 +1583,8 @@ body.reveal-ready .card.is-in:focus-within {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.reveal-ready [data-reveal] {
+  [data-reveal],
+  [data-reveal][data-hidden] {
     opacity: 1;
     transform: none;
     transition: none;
