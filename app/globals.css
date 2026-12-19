@@ -223,37 +223,180 @@ a:hover {
 /* Hero -------------------------------------------------------------------- */
 
 .hero {
-  padding: 3.25rem 0 0;
+  padding: clamp(1.75rem, 5vw, 2.75rem) 0 0;
+}
+
+/* The opening quote is a cited excerpt from his own writing: a hanging rule,
+   italic serif, then a mono source line that behaves like a citation. */
+.hero-quote {
+  margin: 0;
+  padding-left: clamp(0.85rem, 3vw, 1.3rem);
+  border-left: 2px solid var(--line-strong);
+}
+
+.hero-quote-text {
+  margin: 0;
+  max-width: 27ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.45rem, 5vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.hero-quote figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-top: 0.95rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.hero-quote-dot {
+  color: var(--marker);
+}
+
+/* At 320 the caption wraps to two lines, so the separator would open a line on
+   its own. Let the break do that work instead. */
+@media (max-width: 23.99rem) {
+  .hero-quote-dot {
+    display: none;
+  }
+}
+
+/* Four chips do not fit one row on a phone, so give them a tidy 2x2 instead of
+   three-then-one. */
+@media (max-width: 30rem) {
+  .hero .chips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero .chip {
+    justify-content: center;
+  }
+}
+
+.hero-quote-from {
+  color: var(--marker);
+}
+
+.hero-quote-src {
+  color: var(--text-control);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--line-strong);
+}
+.hero-quote-src:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.hero-rule {
+  height: 0;
+  margin: clamp(1.6rem, 5vw, 2.5rem) 0 0;
+  border: 0;
+  border-top: 1px dashed var(--line-dashed);
 }
 
 .hero h1 {
-  margin: 0;
+  margin: clamp(1.5rem, 5vw, 2rem) 0 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2.9rem, 12vw, 4.75rem);
+  font-size: clamp(2.5rem, 10vw, 3.9rem);
   line-height: 1.02;
   letter-spacing: -0.012em;
   color: var(--ink);
 }
 
-.hero-role {
-  margin: 0.9rem 0 0;
-  color: var(--muted);
-  font-size: 1rem;
+/* The one line with a point of view: set as an epigraph under the name. */
+.hero-sub {
+  margin: 0.7rem 0 0;
+  max-width: 30em;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.3rem);
+  line-height: 1.4;
+  color: var(--ink-soft);
 }
 
 .hero-lede {
-  margin: 1.4rem 0 0;
+  margin: 1.35rem 0 0;
   max-width: 34em;
   font-size: clamp(1.0625rem, 2.6vw, 1.1875rem);
   line-height: 1.62;
   color: var(--ink-soft);
 }
 
+/* Facts someone could check: a caption line, not a spec sheet. */
+.hero-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 1.7rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.hero-facts li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hero-facts a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--line-dashed);
+  padding-bottom: 0.08rem;
+}
+.hero-facts a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--line-strong);
+}
+
 .hero-avail {
   margin: 1rem 0 0;
   max-width: 34em;
   color: var(--body);
+}
+
+/* About under the hero ---------------------------------------------------- */
+
+.home-about-p {
+  margin: 0;
+  max-width: 34em;
+  font-size: clamp(1.02rem, 2.6vw, 1.12rem);
+  line-height: 1.68;
+  color: var(--body);
+}
+.home-about-p + .home-about-p {
+  margin-top: 1.05rem;
+}
+
+.home-about-more {
+  display: inline-block;
+  margin-top: 1.4rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text-control);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--line-strong);
+  padding-bottom: 0.12rem;
+}
+.home-about-more:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
 /* Chips ------------------------------------------------------------------- */
@@ -739,7 +882,18 @@ a:hover {
     --pad: 2rem;
   }
   .hero {
-    padding-top: 4.5rem;
+    padding-top: 2.75rem;
+  }
+  .hero-facts {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.6rem;
+  }
+  .hero-facts li:not(:last-child)::after {
+    content: "·";
+    margin-left: 0.6rem;
+    color: var(--marker);
   }
   .topbar {
     padding: 1.35rem 0;
@@ -762,7 +916,7 @@ a:hover {
     --pad: 2.5rem;
   }
   .hero {
-    padding-top: 5.25rem;
+    padding-top: 3.25rem;
   }
   .card {
     padding: 1.75rem;

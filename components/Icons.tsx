@@ -49,3 +49,4 @@ export function CalendarIcon(_props: IconProps) {
 export function ArrowUpRight(_props: IconProps) {
   return <span aria-hidden="true">&#8599;</span>;
 }
+
