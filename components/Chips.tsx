@@ -1,0 +1,26 @@
+import { site } from "@/content/site";
+import { DownloadIcon, EmailIcon, GitHubIcon, LinkedInIcon } from "./Icons";
+
+/** Masthead contact chips: Email, GitHub, LinkedIn, Resume. */
+export function ContactChips() {
+  return (
+    <nav className="chips" aria-label="Contact">
+      <a className="chip" href={`mailto:${site.email}`}>
+        <EmailIcon />
+        Email
+      </a>
+      <a className="chip" href={site.github} rel="me noopener" target="_blank">
+        <GitHubIcon />
+        GitHub
+      </a>
+      <a className="chip" href={site.linkedin} rel="me noopener" target="_blank">
+        <LinkedInIcon />
+        LinkedIn
+      </a>
+      <a className="chip chip--resume" href={site.resumePath} download>
+        <DownloadIcon />
+        Resume
+      </a>
+    </nav>
+  );
+}
