@@ -870,7 +870,7 @@ a:hover {
   top: calc(100% + 0.6rem);
   left: 0;
   z-index: 30;
-  max-width: 15rem;
+  max-width: min(15rem, calc(100vw - 2.5rem));
   padding: 0.42rem 0.68rem;
   border: 1px dashed var(--line-dashed);
   border-radius: 7px;
@@ -903,9 +903,20 @@ a:hover {
   transform: translateY(0);
 }
 
-@media (max-width: 26rem) {
+/* On a narrow screen the bubble sits centred under the header with no tail,
+   so it can never run past either edge of the viewport. */
+@media (max-width: 30rem) {
   .theme-note {
-    left: -2.6rem;
+    left: 50%;
+    transform: translate(-50%, -3px);
+    max-width: calc(100vw - 2.5rem);
+  }
+  .theme-note[data-show="true"] {
+    transform: translate(-50%, 0);
+  }
+  .theme-note::before {
+    left: 50%;
+    margin-left: -0.25rem;
   }
 }
 
