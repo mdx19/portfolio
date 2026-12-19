@@ -7,7 +7,10 @@
  */
 const TRACK = {
   title: "Stereo Hearts",
-  artist: "Gym Class Heroes, Adam Levine",
+  // The card shows the lead artist so the line stays on one row on a phone;
+  // the full credit is in the link's label.
+  artist: "Gym Class Heroes",
+  credit: "Gym Class Heroes, Adam Levine",
   url: "https://open.spotify.com/track/0BgRaFy7qnwT1PuUmSTFkf",
   art: "/spotify-stereo-hearts.jpg",
 };
@@ -53,7 +56,7 @@ export function ListeningCard() {
         href={TRACK.url}
         target="_blank"
         rel="noopener"
-        aria-label={`${TRACK.title} by ${TRACK.artist}, opens on Spotify`}
+        aria-label={`${TRACK.title} by ${TRACK.credit}, opens on Spotify`}
         data-reveal
         style={{
           display: "flex",
