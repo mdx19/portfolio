@@ -52,6 +52,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
+        {/* Runs before the first paint so the saved theme is already on <html>.
+            The toggle re-asserts it after hydration. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
