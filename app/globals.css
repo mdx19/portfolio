@@ -270,8 +270,8 @@ a:hover {
 .hero-lede {
   margin: 1.15rem 0 0;
   max-width: 40em;
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-  line-height: 1.62;
+  font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+  line-height: 1.6;
   color: var(--ink-soft);
 }
 
@@ -1036,8 +1036,10 @@ a:hover {
     --page-max: 84rem;
   }
   .hero {
-    grid-template-columns: minmax(0, 1fr) clamp(18rem, 26vw, 26rem);
-    column-gap: clamp(2rem, 5vw, 5rem);
+    /* Two thirds to the text, one third to the aside, so the note sits right
+       beside the lede instead of floating at the far edge. */
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 3vw, 3rem);
     align-items: start;
   }
   .hero-head {
@@ -1052,8 +1054,8 @@ a:hover {
     grid-column: 2;
     grid-row: 2;
     margin-top: 1.15rem;
-    padding-top: 0.9rem;
-    border-top: 1px dashed var(--line-dashed);
+    padding-left: 1.15rem;
+    border-left: 1px dashed var(--line-dashed);
   }
   .hero-panel {
     grid-column: 2;
@@ -1076,7 +1078,7 @@ a:hover {
     max-width: 36em;
   }
   .hero-quote-line {
-    max-width: 26em;
+    max-width: none;
   }
 }
 
@@ -1098,6 +1100,18 @@ a:hover {
   }
   .cards {
     gap: 1.35rem;
+  }
+}
+
+/* Four chips on a phone: two rows of two, so nothing is left hanging. */
+@media (max-width: 30rem) {
+  .hero .chips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .hero .chips .chip {
+    justify-content: center;
   }
 }
 
