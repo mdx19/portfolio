@@ -20,7 +20,14 @@ import { LiveClock } from "./LiveClock";
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
+      <figure className="hero-band">
+        <img src="/band.jpg" alt="" />
+      </figure>
+
       <div className="hero-head">
+        <div className="hero-portrait">
+          <img src="/portrait.jpg" alt="Madhav Chotaliya" />
+        </div>
         <h1 id="hero-title">{hero.greeting}</h1>
         <p className="hero-sub">{hero.subtitle}</p>
       </div>
