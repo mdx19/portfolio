@@ -26,5 +26,6 @@ export const site = {
 
 export const nav: NavItem[] = [
   { href: "/projects", label: "Work" },
+  { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
 ];

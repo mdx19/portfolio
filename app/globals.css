@@ -108,17 +108,20 @@ a:hover {
 }
 
 .mark {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 2.15rem;
   height: 2.15rem;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid var(--line-dashed);
-  border-radius: 8px;
+  border-radius: 50%;
   background: #0d0e10;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: #dfe2e6;
+}
+.mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .mark:hover {
   text-decoration: none;
@@ -717,4 +720,42 @@ a:hover {
 
 .skill-val .term {
   white-space: nowrap;
+}
+
+/* Writing ----------------------------------------------------------------- */
+
+.post-meta {
+  margin: 0.95rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.post-date {
+  margin: 0 0 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.card-title--post {
+  font-size: clamp(1.3rem, 5vw, 1.55rem);
+}
+
+.post-cta {
+  margin-top: 1.15rem;
+}
+
+.post-body {
+  margin-top: clamp(2rem, 5vw, 2.75rem);
+}
+
+.post-body .detail-body:first-child {
+  margin-top: 0;
+}
+
+.post-sub {
+  margin: 2.6rem 0 1rem;
 }

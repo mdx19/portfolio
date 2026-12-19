@@ -24,9 +24,12 @@ with the problem, how it works, the stack and links to the code.
 | `/about` | `app/about/page.tsx` | story, experience, education, skills |
 | `/projects` | `app/projects/page.tsx` | every project as a card |
 | `/projects/[slug]` | `app/projects/[slug]/page.tsx` | one page per project: problem, how it works, stack, links |
+| `/writing` | `app/writing/page.tsx` | every post as a card, newest first |
+| `/writing/[slug]` | `app/writing/[slug]/page.tsx` | one page per post, rendered from `content/writing.ts` |
 
 `/projects/[slug]` is generated at build time from `generateStaticParams()`, so
-`rag-arena`, `neuro-trace` and `policy-qa` each become a real HTML file.
+`rag-arena`, `neuro-trace` and `policy-qa` each become a real HTML file, and so does
+every post under `/writing/[slug]`.
 
 ## Where the content lives
 
@@ -42,6 +45,8 @@ component.
 - `content/site.ts` — name, initials, email, GitHub, LinkedIn, resume path, nav items.
 - `content/listening.ts` — the "Listening to" card on the home page: playlist title,
   note and YouTube Music playlist id. Set it to `null` to remove the card entirely.
+- `content/writing.ts` — the posts: slug, title, date, summary and the body as typed
+  blocks (`p` or `h`). Each post is generated into its own page at build time.
 
 Components are in `components/`: `SiteHeader`, `SiteFooter`, `Hero`, `ContactChips`,
 `ProjectCard`, `ExperienceCard`, `EducationCard`, `SkillsCard`, `ContactSection`,

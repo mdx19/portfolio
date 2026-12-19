@@ -39,7 +39,7 @@ export const projects: Project[] = [
     problem:
       "Retrieval is where RAG systems fail quietly, and most demos give you one pipeline with no way to see why an answer came out the way it did.",
     summary:
-      "Upload a document set and run a question through four strategies side by side: Naive, Hybrid, CRAG and Parent-Document. Every run exposes its pipeline trace, with the chunks it retrieved and the answer it produced, so the difference between strategies is something you read instead of guess. FastAPI and ChromaDB underneath, with pluggable LLM providers.",
+      "Upload a document set and run a question through seven retrieval strategies side by side, including Naive, Hybrid, CRAG and Parent-Document. Every run exposes its pipeline trace, with the chunks it retrieved and the answer it produced, so the difference between strategies is something you read instead of guess. FastAPI and ChromaDB underneath, with pluggable LLM providers.",
     stack: [
       "Python",
       "FastAPI",
