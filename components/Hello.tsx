@@ -9,12 +9,21 @@ import { useEffect, useState } from "react";
  * pointer-events: none throughout, so it can never block a tap, and the whole
  * thing is capped on a timer rather than waiting on anything.
  */
-const WORDS = ["namaste", "hola", "bonjour", "konnichiwa"];
+const WORDS: { text: string; gu?: boolean }[] = [
+  { text: "કેમ છો", gu: true },
+  { text: "namaste" },
+  { text: "hola" },
+  { text: "bonjour" },
+  { text: "konnichiwa" },
+  { text: "ciao" },
+];
+const STEP = 550;
 
 let greeted = false;
 
 export function Hello() {
-  const [word, setWord] = useState<string | null>(null);
+  const [index, setIndex] = useState(-1);
+  const [prev, setPrev] = useState(-1);
   const [closing, setClosing] = useState(false);
 
   useEffect(() => {
@@ -29,22 +38,65 @@ export function Hello() {
     document.documentElement.classList.remove("motion-ok");
 
     const timers: ReturnType<typeof setTimeout>[] = [];
-    WORDS.forEach((w, i) => timers.push(setTimeout(() => setWord(w), i * 150)));
-    timers.push(setTimeout(() => setClosing(true), WORDS.length * 150));
+    // A tap, a scroll or a key opens the page straight away: the sequence is
+    // never a wall.
+    const skip = () => {
+      timers.forEach(clearTimeout);
+      setIndex(-1);
+      setPrev(-1);
+      start();
+    };
+    window.addEventListener("pointerdown", skip, { once: true, passive: true });
+    window.addEventListener("wheel", skip, { once: true, passive: true });
+    window.addEventListener("keydown", skip, { once: true });
+    window.addEventListener("touchstart", skip, { once: true, passive: true });
+    WORDS.forEach((_, i) =>
+      timers.push(
+        setTimeout(() => {
+          setIndex((old) => {
+            setPrev(old);
+            return i;
+          });
+        }, i * STEP),
+      ),
+    );
+    timers.push(setTimeout(() => setClosing(true), WORDS.length * STEP));
     timers.push(
       setTimeout(() => {
-        setWord(null);
+        setIndex(-1);
+        setPrev(-1);
         start();
-      }, WORDS.length * 150 + 220),
+      }, WORDS.length * STEP + 220),
     );
-    return () => timers.forEach(clearTimeout);
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("pointerdown", skip);
+      window.removeEventListener("wheel", skip);
+      window.removeEventListener("keydown", skip);
+      window.removeEventListener("touchstart", skip);
+    };
   }, []);
 
-  if (!word) return null;
+  if (index < 0) return null;
+  const word = WORDS[index];
+  const previous = prev >= 0 && prev !== index ? WORDS[prev] : null;
 
   return (
     <div className={`hello${closing ? " hello--closing" : ""}`} aria-hidden="true">
-      <span className="hello-word">{word}</span>
+      {previous ? (
+        <span
+          key={`out-${prev}`}
+          className={`hello-word hello-word--out${previous.gu ? " hello-word--gu" : ""}`}
+        >
+          {previous.text}
+        </span>
+      ) : null}
+      <span
+        key={`in-${index}`}
+        className={`hello-word hello-word--in${word.gu ? " hello-word--gu" : ""}`}
+      >
+        {word.text}
+      </span>
     </div>
   );
 }
