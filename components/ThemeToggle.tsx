@@ -57,49 +57,42 @@ export function ThemeToggle() {
     }
     setTheme(next);
 
-    setNote(true);
+    // Restart the note even if a switch lands mid-animation, so a second
+    // switch in quick succession always reads as a fresh one.
+    setNote(false);
     timers.current.forEach((id) => window.clearTimeout(id));
-    timers.current = [
-      window.setTimeout(() => setNote(false), 2000),
-      window.setTimeout(() => setNote(false), 2400),
-    ];
+    timers.current = [];
+    window.requestAnimationFrame(() => {
+      setNote(true);
+      timers.current = [
+        window.setTimeout(() => setNote(false), 2000),
+        window.setTimeout(() => setNote(false), 2400),
+      ];
+    });
   }, []);
 
   return (
     <>
       <button
         type="button"
-        className="theme-toggle"
+        className="theme-switch"
+        data-active={theme}
         onClick={toggle}
         aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
         aria-pressed={theme === "light"}
-        title={theme === "light" ? "Dark" : "Light"}
+        title={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
       >
-        <svg
-          className="icon-moon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.7 8.7 0 1 0 11.1 11.1Z" />
-        </svg>
-        <svg
-          className="icon-sun"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="4.1" />
-          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6" />
-        </svg>
+        <span className="theme-switch-half theme-switch-sun">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.1" />
+            <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6" />
+          </svg>
+        </span>
+        <span className="theme-switch-half theme-switch-moon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.7 8.7 0 1 0 11.1 11.1Z" />
+          </svg>
+        </span>
       </button>
       <span className="theme-note" data-show={note ? "true" : "false"} aria-live="polite">
         {note ? site.themeNote : ""}
