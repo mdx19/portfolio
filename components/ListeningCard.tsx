@@ -1,72 +1,50 @@
-"use client";
-
-import { useState } from "react";
-import { listening } from "@/content/listening";
-import { ArrowUpRight } from "./Icons";
-
 /**
- * "Listening to" card.
+ * "Listening to" card: one track, played in place through Spotify's own embed.
  *
- * Lazy on purpose: the page ships no YouTube request until someone presses
- * Play. Clicking swaps the card's own button for the player, so the first
- * paint stays fast and the site sets no third-party cookies on its own.
+ * The embed is the whole player: album art, track, artist and the play button
+ * all come from Spotify, so there is no login, no API key, no autoplay and no
+ * third-party script of our own. Nothing loads from Spotify until the iframe
+ * comes into view, because it is lazy.
+ *
+ * To change the track, swap the id and the three readable fields together.
  */
+const TRACK = {
+  id: "0BgRaFy7qnwT1PuUmSTFkf",
+  title: "Stereo Hearts",
+  artist: "Gym Class Heroes, Adam Levine",
+  url: "https://open.spotify.com/track/0BgRaFy7qnwT1PuUmSTFkf",
+};
+
+const EMBED_SRC = `https://open.spotify.com/embed/track/${TRACK.id}?utm_source=generator&theme=0`;
+
 export function ListeningCard() {
-  const [playing, setPlaying] = useState(false);
-
-  if (!listening) return null;
-
-  const embedSrc = `https://www.youtube.com/embed/videoseries?list=${listening.playlistId}&autoplay=1&rel=0`;
-
   return (
     <section className="section" aria-labelledby="listening-title">
       <h2 className="section-label" id="listening-title" data-reveal>
-        {listening.heading}
+        Listening to
       </h2>
 
-      <div className="card listen-card" data-reveal>
-        <div className="listen-head">
-          <div className="listen-meta">
-            <p className="listen-title">{listening.title}</p>
-            <p className="listen-note">{listening.note}</p>
-          </div>
+      <div className="card listen-card" data-reveal style={{ paddingInline: 0 }}>
+        <p className="listen-note" style={{ paddingInline: "clamp(0.9rem, 4vw, 1.35rem)" }}>
+          Recently played
+        </p>
 
-          {playing ? (
-            <a
-              className="btn listen-open"
-              href={listening.playlistUrl}
-              target="_blank"
-              rel="noopener"
-            >
-              Open in YouTube Music <ArrowUpRight />
-            </a>
-          ) : (
-            <button
-              type="button"
-              className="btn listen-play"
-              onClick={() => setPlaying(true)}
-              aria-label={`Play the playlist ${listening.title}`}
-            >
-              <span className="listen-play-icon" aria-hidden="true">
-                &#9654;
-              </span>
-              Play playlist
-            </button>
-          )}
-        </div>
+        <iframe
+          src={EMBED_SRC}
+          title={`${TRACK.title} by ${TRACK.artist} on Spotify`}
+          width="100%"
+          height={80}
+          style={{
+            display: "block",
+            width: "100%",
+            marginTop: "0.5rem",
+            border: 0,
+            borderRadius: 10,
+          }}
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          allowFullScreen
+        />
 
-        {playing ? (
-          <div className="listen-frame">
-            <iframe
-              src={embedSrc}
-              title={`${listening.title} on YouTube Music`}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          </div>
-        ) : null}
       </div>
     </section>
   );
