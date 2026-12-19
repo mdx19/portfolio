@@ -208,16 +208,32 @@ a:hover {
 
 .topnav {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
 }
 
+/* Each pill hugs its label: one line, centred both ways, and the same height
+   as the speaker and theme controls so the row reads as a single line. */
 .topnav a {
-  padding: 0.42rem 0.72rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.2rem;
+  padding: 0 0.72rem;
+  line-height: 1;
   border: 1px dashed var(--line-dashed);
   border-radius: 6px;
   font-family: var(--mono);
   font-size: 0.74rem;
   color: var(--muted);
+}
+
+/* The visible pill is short; the tappable area around it is a thumb tall. */
+.topnav a::after {
+  content: "";
+  position: absolute;
+  inset: -0.42rem 0;
 }
 .topnav a:hover {
   color: var(--ink);
@@ -1236,7 +1252,7 @@ a:hover {
     gap: 0.35rem;
   }
   .topnav a {
-    padding: 0.38rem 0.55rem;
+    padding: 0 0.55rem;
     font-size: 0.7rem;
   }
 }
@@ -1404,7 +1420,7 @@ a:hover {
     gap: 0.3rem;
   }
   .topnav a {
-    padding: 0.34rem 0.5rem;
+    padding: 0 0.5rem;
     font-size: 0.68rem;
   }
   .theme-switch {
@@ -1882,7 +1898,7 @@ a.topbar-mono:focus-visible {
     gap: 0.28rem;
   }
   .topnav a {
-    padding: 0.32rem 0.46rem;
+    padding: 0 0.46rem;
     font-size: 0.62rem;
   }
 }
