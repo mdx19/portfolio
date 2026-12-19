@@ -62,11 +62,15 @@ export function Motion() {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    // The hard fallback: if the observer has not revealed a single thing by
-    // now, stop hiding anything.
+    // The hard fallback: after 1.5s nothing that is on screen may still be
+    // hidden. Everything further down is left to the observer and the scroll
+    // check, so the arrival still plays as he scrolls to it.
     const failsafe = window.setTimeout(() => {
       if (fired) return;
-      for (const el of hidden) reveal(el);
+      for (const el of hidden) {
+        const box = el.getBoundingClientRect();
+        if (box.top < window.innerHeight && box.bottom > 0) reveal(el);
+      }
     }, 1500);
 
     let frame = 0;

@@ -1550,15 +1550,20 @@ a:hover {
 /* The word out of the portrait. Absolutely placed, so the layout never moves. */
 .hero-pop {
   position: absolute;
-  left: calc(100% + 0.5rem);
+  left: calc(100% + 0.85rem);
   top: 50%;
-  z-index: 2;
+  z-index: 4;
   pointer-events: none;
   white-space: nowrap;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg-raise);
+  box-shadow: 0 6px 18px -12px rgba(0, 0, 0, 0.55);
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-  line-height: 1;
+  font-size: 0.95rem;
+  line-height: 1.2;
   color: var(--ink);
   animation: hero-pop 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
