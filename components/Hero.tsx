@@ -9,7 +9,6 @@ export function Hero() {
         {hero.role} <span aria-hidden="true">&bull;</span> Surat, India
       </p>
       <p className="hero-lede">{hero.lede}</p>
-      <p className="hero-avail">{hero.availability}</p>
       <ContactChips />
     </section>
   );
