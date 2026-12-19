@@ -19,7 +19,7 @@ export function WorkB() {
       </h2>
       <ol className="wb-list">
         {projects.map((project, i) => (
-          <li className="wb-row" key={project.slug}>
+          <li className="wb-row" key={project.slug} data-reveal>
             <div className="wb-left">
               <div className="wb-head">
                 <span className="wb-index">{String(i + 1).padStart(2, "0")}</span>

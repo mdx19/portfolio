@@ -19,7 +19,7 @@ import { useEffect } from "react";
 export function Motion() {
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const root = document.documentElement;
+    const root = document.body;
     const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     const band = document.querySelector<HTMLElement>(".hero-band img");
 
@@ -59,7 +59,7 @@ export function Motion() {
               ? Array.from(parent.querySelectorAll<HTMLElement>("[data-reveal]"))
               : [];
             const index = Math.max(0, siblings.indexOf(el));
-            el.style.transitionDelay = `${Math.min(index, 4) * 90}ms`;
+            el.style.transitionDelay = `${Math.min(index, 4) * 85}ms`;
             el.classList.add("is-in");
             observer?.unobserve(el);
           }
