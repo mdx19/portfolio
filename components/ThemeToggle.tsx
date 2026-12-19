@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 
 type Theme = "dark" | "light";
@@ -8,6 +8,17 @@ type Theme = "dark" | "light";
 function currentTheme(): Theme {
   if (typeof document === "undefined") return "dark";
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
+
+/** The saved choice, falling back to the system preference. */
+function preferredTheme(): Theme {
+  try {
+    const saved = window.localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    /* storage blocked; fall through to the system preference */
+  }
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
 /**
@@ -21,8 +32,13 @@ export function ThemeToggle() {
   const [note, setNote] = useState(false);
   const timers = useRef<number[]>([]);
 
-  useEffect(() => {
-    setTheme(currentTheme());
+  // Hydration reconciles the html element, so re-assert the theme here. A
+  // layout effect runs before the browser paints, which keeps the switch from
+  // flashing even if the attribute was cleared during hydration.
+  useLayoutEffect(() => {
+    const next = preferredTheme();
+    document.documentElement.dataset.theme = next;
+    setTheme(next);
   }, []);
 
   useEffect(() => {
