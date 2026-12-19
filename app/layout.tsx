@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono, Noto_Sans, Noto_Sans_Gujarati } from "next/font/google";
 import { site } from "@/content/site";
 import { Motion } from "@/components/Motion";
-import { PageTransition } from "@/components/PageTransition";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
@@ -78,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <div className="page" id="top">
           <SiteHeader />
-          <PageTransition>{children}</PageTransition>
+          {children}
           <SiteFooter />
           <Motion />
         </div>
