@@ -29,7 +29,7 @@ function preferredTheme(): Theme {
  */
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("dark");
-  const [note, setNote] = useState(false);
+  const [note, setNote] = useState<"" | "light" | "dark">("");
   const timers = useRef<number[]>([]);
 
   // Hydration reconciles the html element, so re-assert the theme here. A
@@ -59,14 +59,14 @@ export function ThemeToggle() {
 
     // Restart the note even if a switch lands mid-animation, so a second
     // switch in quick succession always reads as a fresh one.
-    setNote(false);
+    setNote("");
     timers.current.forEach((id) => window.clearTimeout(id));
     timers.current = [];
     window.requestAnimationFrame(() => {
-      setNote(true);
+      setNote(next);
       timers.current = [
-        window.setTimeout(() => setNote(false), 2000),
-        window.setTimeout(() => setNote(false), 2400),
+        window.setTimeout(() => setNote(""), 2000),
+        window.setTimeout(() => setNote(""), 2400),
       ];
     });
   }, []);
@@ -95,7 +95,7 @@ export function ThemeToggle() {
         </span>
       </button>
       <span className="theme-note" data-show={note ? "true" : "false"} aria-live="polite">
-        {note ? site.themeNote : ""}
+        {note === "light" ? site.themeNoteToLight : note === "dark" ? site.themeNoteToDark : ""}
       </span>
     </>
   );
