@@ -22,6 +22,8 @@ export const site = {
   /** Served from public/ — the phone-free resume PDF. */
   resumePath: "/MadhavChotaliya.pdf",
   footerNote: "Designed and built by Madhav Chotaliya",
+  /** Shown for a moment after a theme switch, next to the avatar. */
+  themeNote: "Same site, different light.",
 } as const;
 
 export const nav: NavItem[] = [
