@@ -718,3 +718,41 @@ a:hover {
 .skill-val .term {
   white-space: nowrap;
 }
+
+/* Writing ----------------------------------------------------------------- */
+
+.post-meta {
+  margin: 0.95rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.post-date {
+  margin: 0 0 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.card-title--post {
+  font-size: clamp(1.3rem, 5vw, 1.55rem);
+}
+
+.post-cta {
+  margin-top: 1.15rem;
+}
+
+.post-body {
+  margin-top: clamp(2rem, 5vw, 2.75rem);
+}
+
+.post-body .detail-body:first-child {
+  margin-top: 0;
+}
+
+.post-sub {
+  margin: 2.6rem 0 1rem;
+}
