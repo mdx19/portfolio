@@ -1617,42 +1617,115 @@ a:hover {
   }
 }
 
-/* The monogram, sitting where the nav's avatar would be, in the gap above the
-   band. Absolutely placed so the approved fold geometry does not move. */
-.hero {
-  position: relative;
+/* Fact strip and the square avatar, preview only for now. */
+.factstrip {
+  order: 4;
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.6rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
 }
 
-.hero-mark {
-  position: absolute;
-  top: clamp(0.34rem, 1vw, 0.6rem);
-  left: 0;
-  z-index: 3;
-  display: inline-block;
+.factstrip-role {
+  margin: 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.factstrip-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.factstrip-facts a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.factstrip-facts a:hover {
+  border-bottom-color: var(--ink);
+}
+
+.factstrip-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+}
+
+.factstrip-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.34rem 0.6rem;
+  border: 1px dashed var(--line-dashed);
+  border-radius: 6px;
+  color: var(--text-control);
+  text-decoration: none;
+  font-size: 0.7rem;
+}
+
+.factstrip-links a:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.factstrip-links svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.hero .factstrip { order: 4; }
+.hero .factstrip + * { order: 5; }
+
+.hero-portrait--square {
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 7px var(--bg);
+}
+
+.hero-portrait--square img {
+  border-radius: 14px;
+}
+
+.hero-mark--lower {
+  letter-spacing: 0;
+}
+
+/* The monogram lives in the nav row, left, on the content grid, centred
+   against the pills. Two candidates while he chooses: M with the accent dot,
+   and a lowercase m with a full stop. */
+.topbar-mono {
+  display: none;
+  align-items: baseline;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(1.2rem, 1.75vw, 1.55rem);
+  font-size: 1.05rem;
   line-height: 1;
   letter-spacing: 0.01em;
   color: var(--ink);
   user-select: none;
+  position: relative;
 }
 
-.hero-mark--outline {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--ink);
+.page:has(.hero) .topbar {
+  justify-content: space-between;
 }
 
-.hero-mark--accent {
-  padding-right: 0.34rem;
+.page:has(.hero) .topbar-mono {
+  display: inline-flex;
 }
 
-.hero-mark--accent .hero-mark-dot {
-  position: absolute;
-  top: 0.08em;
-  right: 0;
-  width: 0.26em;
-  height: 0.26em;
-  border-radius: 50%;
-  background: var(--accent);
+.topbar-mono {
+  letter-spacing: 0;
 }
+

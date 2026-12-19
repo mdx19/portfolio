@@ -16,6 +16,9 @@ export function SiteHeader() {
 
   return (
     <header className="topbar">
+      <span className="topbar-mono" aria-hidden="true">
+        m.
+      </span>
       <Link className="mark" href="/">
         <img src="/avatar.webp" alt="Madhav Chotaliya" width={40} height={40} />
       </Link>
