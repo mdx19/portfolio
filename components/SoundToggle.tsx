@@ -24,7 +24,7 @@ export function SoundToggle() {
   return (
     <button
       type="button"
-      className="sound-switch"
+      className="nav-icon"
       data-on={on ? "true" : "false"}
       onClick={toggle}
       aria-pressed={on}

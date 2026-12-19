@@ -36,6 +36,7 @@ export function SiteHeader() {
         <a href={site.resumePath} download>
           Resume
         </a>
+        <span className="nav-divider" aria-hidden="true" />
         <SoundToggle />
         <ThemeToggle />
       </nav>

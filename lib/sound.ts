@@ -14,12 +14,12 @@ export function soundOn(): boolean {
   }
 }
 
-export function playSound(file: "pop" | "switch", volume = 0.26) {
+export function playSound(file: "luffy-laugh" | "switch", volume = 0.26) {
   if (!soundOn()) return;
   const now = Date.now();
   if (now - last < 140) return;
   last = now;
-  const audio = new Audio(`/${file}.wav`);
+  const audio = new Audio(file === "luffy-laugh" ? "/luffy-laugh.mp3" : `/${file}.wav`);
   audio.volume = volume;
   void audio.play().catch(() => {
     /* a browser that refuses without a gesture just stays quiet */
