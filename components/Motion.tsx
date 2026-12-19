@@ -59,7 +59,7 @@ export function Motion() {
               ? Array.from(parent.querySelectorAll<HTMLElement>("[data-reveal]"))
               : [];
             const index = Math.max(0, siblings.indexOf(el));
-            el.style.transitionDelay = `${Math.min(index, 3) * 70}ms`;
+            el.style.transitionDelay = `${Math.min(index, 4) * 90}ms`;
             el.classList.add("is-in");
             observer?.unobserve(el);
           }

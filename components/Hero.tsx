@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { hero } from "@/content/profile";
 import { site } from "@/content/site";
-import { ContactChips } from "./Chips";
+import { HeroFactsStrip } from "./HeroFactsStrip";
 import { HeroPortrait } from "./HeroPortrait";
-import { LiveClock } from "./LiveClock";
 
 /**
  * The masthead.
@@ -18,23 +17,15 @@ import { LiveClock } from "./LiveClock";
  * (see TracePanel.tsx). It holds the note for now because there is no real
  * trace to show, and nothing here is invented to fill the space.
  */
-export type HeroMark = "solid" | "outline" | "accent";
-
-export function Hero({ mark }: { mark?: HeroMark }) {
+export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      {mark ? (
-        <span className={`hero-mark hero-mark--${mark}`} aria-hidden="true">
-          M
-          {mark === "accent" ? <i className="hero-mark-dot" /> : null}
-        </span>
-      ) : null}
       <figure className="hero-band">
         <img src="/band.jpg" alt="" />
       </figure>
 
       <div className="hero-head">
-        <HeroPortrait src="/portrait.jpg" alt="Madhav Chotaliya" />
+        <HeroPortrait src="/portrait.jpg" alt="Madhav Chotaliya" shape="square" />
         <h1 id="hero-title">{hero.greeting}</h1>
         <p className="hero-sub">{hero.subtitle}</p>
       </div>
@@ -55,15 +46,7 @@ export function Hero({ mark }: { mark?: HeroMark }) {
         </p>
       </aside>
 
-      <ul className="hero-facts">
-        <li>B.Tech IT, A.D. Patel Institute of Technology</li>
-        <li>
-          <LiveClock />
-        </li>
-        <li>{site.location}</li>
-      </ul>
-
-      <ContactChips />
+      <HeroFactsStrip />
     </section>
   );
 }
