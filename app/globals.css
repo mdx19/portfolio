@@ -830,37 +830,51 @@ a:hover {
 
 /* Theme toggle ------------------------------------------------------------ */
 
-.theme-toggle {
+/* The theme switch. Both states are on screen at once and the live one sits
+   in a filled pill, so the current theme is readable at a glance instead of
+   depending on telling a 15px sun from a 15px moon. */
+.theme-switch {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 1.95rem;
-  height: 1.95rem;
-  padding: 0;
+  gap: 2px;
+  flex: none;
+  padding: 2px;
   border: 1px dashed var(--line-dashed);
-  border-radius: 6px;
+  border-radius: 999px;
   background: transparent;
-  color: var(--muted);
   cursor: pointer;
+  transition: border-color 0.15s ease;
 }
-.theme-toggle:hover {
-  color: var(--ink);
+.theme-switch:hover {
   border-color: var(--line-strong);
-  background: var(--bg-hover);
 }
-.theme-toggle svg {
-  width: 0.95rem;
-  height: 0.95rem;
+.theme-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.theme-switch-half {
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  color: var(--muted);
+  opacity: 0.5;
+  transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+.theme-switch-half svg {
+  width: 0.82rem;
+  height: 0.82rem;
   flex: none;
 }
-.theme-toggle .icon-sun {
-  display: none;
+.theme-switch:hover .theme-switch-half {
+  opacity: 0.8;
 }
-[data-theme="light"] .theme-toggle .icon-sun {
-  display: block;
-}
-[data-theme="light"] .theme-toggle .icon-moon {
-  display: none;
+[data-active="light"] .theme-switch-sun,
+[data-active="dark"] .theme-switch-moon {
+  background: var(--ink);
+  color: var(--bg);
+  opacity: 1;
 }
 
 /* The note that shows for a moment after a switch ------------------------- */
@@ -934,9 +948,16 @@ a:hover {
     padding: 0.34rem 0.5rem;
     font-size: 0.68rem;
   }
-  .theme-toggle {
-    width: 1.8rem;
-    height: 1.8rem;
+  .theme-switch {
+    padding: 1px;
+  }
+  .theme-switch-half {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  .theme-switch-half svg {
+    width: 0.72rem;
+    height: 0.72rem;
   }
 }
 
@@ -946,7 +967,8 @@ a:hover {
   }
   .card,
   .card:hover,
-  .theme-toggle {
+  .theme-switch,
+  .theme-switch-half {
     transition: none;
   }
 }
