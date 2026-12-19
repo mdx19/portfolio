@@ -207,15 +207,35 @@ a:hover {
 }
 
 .topnav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+/* The filled highlight is one element that slides between pills, so the active
+   state moves rather than jumping. It is only drawn when the header has
+   measured the links; without JavaScript the active pill keeps its own fill. */
+.nav-pill {
+  position: absolute;
+  top: 50%;
+  height: 2.2rem;
+  transform: translateY(-50%);
+  border: 1px dashed var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg-hover);
+  pointer-events: none;
+}
+.topnav[data-pill="on"] a[aria-current="page"] {
+  background: transparent;
+  border-color: transparent;
 }
 
 /* Each pill hugs its label: one line, centred both ways, and the same height
    as the speaker and theme controls so the row reads as a single line. */
 .topnav a {
   position: relative;
+  -webkit-tap-highlight-color: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
