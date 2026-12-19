@@ -1763,30 +1763,30 @@ a:hover {
   }
 }
 
-.motion-ok .hero-band {
+[data-motion="ok"] .hero-band {
   animation: band-in 480ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-.motion-ok .hero-head,
-.motion-ok .hero-body,
-.motion-ok .hero-note,
-.motion-ok .factstrip,
-.motion-ok .hero .chips {
+[data-motion="ok"] .hero-head,
+[data-motion="ok"] .hero-body,
+[data-motion="ok"] .hero-note,
+[data-motion="ok"] .factstrip,
+[data-motion="ok"] .hero .chips {
   animation: rise-in 340ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-.motion-ok .hero-head { animation-delay: 110ms; }
-.motion-ok .hero-body { animation-delay: 190ms; }
-.motion-ok .hero-note { animation-delay: 250ms; }
-.motion-ok .factstrip { animation-delay: 310ms; }
+[data-motion="ok"] .hero-head { animation-delay: 110ms; }
+[data-motion="ok"] .hero-body { animation-delay: 190ms; }
+[data-motion="ok"] .hero-note { animation-delay: 250ms; }
+[data-motion="ok"] .factstrip { animation-delay: 310ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  .motion-ok .hero-band,
-  .motion-ok .hero-head,
-  .motion-ok .hero-body,
-  .motion-ok .hero-note,
-  .motion-ok .factstrip,
-  .motion-ok .hero .chips {
+  [data-motion="ok"] .hero-band,
+  [data-motion="ok"] .hero-head,
+  [data-motion="ok"] .hero-body,
+  [data-motion="ok"] .hero-note,
+  [data-motion="ok"] .factstrip,
+  [data-motion="ok"] .hero .chips {
     animation: none;
   }
 }
