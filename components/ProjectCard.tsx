@@ -8,7 +8,7 @@ import { ArrowUpRight } from "./Icons";
  */
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="card">
+    <article className="card" data-reveal>
       <div className="card-head">
         <h3 className="card-title">
           <Link href={`/projects/${project.slug}`}>{project.name}</Link>

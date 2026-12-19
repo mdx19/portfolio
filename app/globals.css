@@ -38,6 +38,7 @@
   --badge-bg: #121417;
   --badge-line: #2c3136;
   --shadow-card: none;
+  --card-glow: 0 0 0 1px rgba(122, 167, 255, 0.22), 0 10px 26px -14px rgba(122, 167, 255, 0.45);
 
   --serif: var(--font-serif), "Iowan Old Style", Georgia, "Times New Roman", serif;
   --sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
@@ -85,6 +86,7 @@
   --badge-bg: #f6f1e7;
   --badge-line: #ddd4c4;
   --shadow-card: 0 1px 2px rgba(70, 58, 38, 0.05);
+  --card-glow: 0 0 0 1px rgba(47, 90, 168, 0.2), 0 12px 24px -16px rgba(70, 58, 38, 0.4);
 }
 
 *,
@@ -271,8 +273,8 @@ a:hover {
   width: clamp(6rem, 10.5vw, 10rem);
   height: clamp(6rem, 10.5vw, 10rem);
   margin-top: calc(-0.58 * clamp(6rem, 10.5vw, 10rem));
+  position: relative;
   border-radius: 50%;
-  overflow: hidden;
   background: var(--bg-raise);
   box-shadow: 0 0 0 6px var(--bg);
 }
@@ -281,6 +283,7 @@ a:hover {
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: 50%;
   object-fit: cover;
 }
 
@@ -1408,4 +1411,248 @@ a:hover {
 }
 .skills--compact .tech-label {
   margin-top: 0;
+}
+
+/* ---- work section, variant B: type-led, no images ---------------------- */
+
+.wb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wb-row {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 3vw, 2.3rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+.wb-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.wb-head {
+  display: flex;
+  gap: 0.9rem;
+  align-items: baseline;
+}
+
+.wb-index {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--marker);
+}
+
+.wb-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.wb-name a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  text-decoration: none;
+}
+
+.wb-arrow {
+  font-size: 0.5em;
+  color: var(--ink-soft);
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.wb-name a:hover .wb-arrow,
+.wb-name a:focus-visible .wb-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+.wb-tagline {
+  margin: 0.85rem 0 0;
+  max-width: 32ch;
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.wb-summary {
+  margin: 0 0 0.9rem;
+  max-width: 46ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 60rem) {
+  .wb-row {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+  }
+}
+
+/* ==========================================================================
+   Motion pass
+   Reveals, the card lift, the band drift and the portrait word. All of it is
+   decoration: with reduced motion set, nothing here animates, and with
+   JavaScript off the reveal rules never apply because .reveal-ready is only
+   added once the browser has confirmed motion is welcome.
+   ========================================================================== */
+
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal-ready [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cards lift a few pixels and take a faint edge glow on hover. */
+.card {
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.24s ease;
+  will-change: transform;
+}
+
+.card:hover,
+.card:focus-within,
+.reveal-ready .card.is-in:hover,
+.reveal-ready .card.is-in:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--card-glow);
+}
+
+/* The band drifts; the image is scaled a touch so no edge shows. */
+.hero-band {
+  overflow: hidden;
+}
+
+.hero-band img {
+  transform-origin: 50% 40%;
+  will-change: transform;
+}
+
+/* The word out of the portrait. Absolutely placed, so the layout never moves. */
+.hero-pop {
+  position: absolute;
+  left: calc(100% + 0.5rem);
+  top: 50%;
+  z-index: 2;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1;
+  color: var(--ink);
+  animation: hero-pop 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes hero-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-34%) scale(0.72) rotate(-4deg);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1) rotate(-3deg);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-62%) scale(1) rotate(-3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-96%) scale(0.98) rotate(-3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card,
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+    box-shadow: var(--shadow-card);
+    transition: none;
+  }
+  .hero-band img {
+    transform: none !important;
+  }
+  .hero-pop {
+    animation: hero-pop-still 1.5s linear forwards;
+  }
+}
+
+@keyframes hero-pop-still {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The monogram, sitting where the nav's avatar would be, in the gap above the
+   band. Absolutely placed so the approved fold geometry does not move. */
+.hero {
+  position: relative;
+}
+
+.hero-mark {
+  position: absolute;
+  top: clamp(0.34rem, 1vw, 0.6rem);
+  left: 0;
+  z-index: 3;
+  display: inline-block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 1.75vw, 1.55rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  user-select: none;
+}
+
+.hero-mark--outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink);
+}
+
+.hero-mark--accent {
+  padding-right: 0.34rem;
+}
+
+.hero-mark--accent .hero-mark-dot {
+  position: absolute;
+  top: 0.08em;
+  right: 0;
+  width: 0.26em;
+  height: 0.26em;
+  border-radius: 50%;
+  background: var(--accent);
 }
