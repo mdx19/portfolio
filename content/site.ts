@@ -7,9 +7,9 @@ export type NavItem = { href: string; label: string };
 export const site = {
   name: "Madhav Chotaliya",
   initials: "MC",
-  kicker: "Aspiring AI Engineer",
+  kicker: "AI engineer",
   location: "Surat, India",
-  title: "Madhav Chotaliya — Aspiring AI Engineer",
+  title: "Madhav Chotaliya — AI engineer",
   description:
     "Final-year B.Tech IT student in Surat, Gujarat. Builds RAG and LLM systems in Python: retrieval pipelines, agentic workflows, and the APIs that serve them. Smart India Hackathon 2025 grand finalist.",
   ogDescription:
