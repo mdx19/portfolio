@@ -222,70 +222,79 @@ a:hover {
 
 /* Hero -------------------------------------------------------------------- */
 
+/* The hero keeps the page's left edge but runs out to the right edge of the
+   window, so the name can be large and the screen is not half empty. The min()
+   holds the margin at zero once the page fills the window. */
 .hero {
-  padding: clamp(1.75rem, 5vw, 2.75rem) 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(1.75rem, 4vw, 3.25rem) 0 0;
 }
 
-/* The opening quote is a cited excerpt from his own writing: a hanging rule,
-   italic serif, then a mono source line that behaves like a citation. */
-.hero-quote {
-  margin: 0;
-  padding-left: clamp(0.85rem, 3vw, 1.3rem);
-  border-left: 2px solid var(--line-strong);
+/* Reading order on a phone: name, the one-line stance, the lede, the quoted
+   line as a note, then the facts and the chips. */
+.hero-head { order: 1; }
+.hero-body { order: 2; }
+.hero-note { order: 3; }
+.hero-facts { order: 4; }
+.hero .chips { order: 5; }
+
+.hero-head,
+.hero-body,
+.hero-note {
+  min-width: 0;
 }
 
-.hero-quote-text {
+/* The name is the biggest thing on the page. */
+.hero h1 {
   margin: 0;
-  max-width: 27ch;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 9.5vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* The one line with a point of view: set as an epigraph under the name. */
+.hero-sub {
+  margin: clamp(0.9rem, 2vw, 1.4rem) 0 0;
+  max-width: 28em;
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.45rem, 5vw, 2.3rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  text-wrap: pretty;
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  line-height: 1.35;
+  color: var(--ink-soft);
 }
 
-.hero-quote figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.55rem;
-  margin-top: 0.95rem;
-  font-family: var(--mono);
-  font-size: 0.7rem;
+.hero-lede {
+  margin: 1.15rem 0 0;
+  max-width: 40em;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+/* The quoted line from his writing, kept as a note under the lede. */
+.hero-quote-line {
+  margin: 1.4rem 0 0;
+  max-width: 44em;
+  font-size: 0.95rem;
   line-height: 1.6;
   color: var(--muted);
 }
-.hero-quote-dot {
+.hero-quote-text {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.hero-quote-cite {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
   color: var(--marker);
 }
-
-/* At 320 the caption wraps to two lines, so the separator would open a line on
-   its own. Let the break do that work instead. */
-@media (max-width: 23.99rem) {
-  .hero-quote-dot {
-    display: none;
-  }
-}
-
-/* Four chips do not fit one row on a phone, so give them a tidy 2x2 instead of
-   three-then-one. */
-@media (max-width: 30rem) {
-  .hero .chips {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .hero .chip {
-    justify-content: center;
-  }
-}
-
-.hero-quote-from {
-  color: var(--marker);
-}
-
 .hero-quote-src {
   color: var(--text-control);
   text-decoration: underline;
@@ -299,40 +308,152 @@ a:hover {
   text-decoration-color: var(--ink);
 }
 
-.hero-rule {
-  height: 0;
-  margin: clamp(1.6rem, 5vw, 2.5rem) 0 0;
-  border: 0;
-  border-top: 1px dashed var(--line-dashed);
+/* The quoted line, set as a margin note beside the lede on a wide screen. */
+.hero-note {
+  margin: 1.6rem 0 0;
 }
 
-.hero h1 {
-  margin: clamp(1.5rem, 5vw, 2rem) 0 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2.5rem, 10vw, 3.9rem);
-  line-height: 1.02;
-  letter-spacing: -0.012em;
+/* A real trace from his policy Q&A tool, in the site's own type. Nothing
+   renders here until there is a record from an actual run. */
+.hero-panel {
+  margin: 1.9rem 0 0;
+  min-width: 0;
+}
+
+.hero-panel-cap {
+  margin: 0.7rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--marker);
+}
+
+.trace {
+  margin: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--bg-raise);
+  padding: 0.9rem 1rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: var(--text-control);
+}
+
+.trace-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px dashed var(--line-dashed);
+}
+.trace-kicker {
+  color: var(--marker);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.66rem;
+}
+.trace-id {
+  color: var(--ink);
+}
+.trace-ok,
+.trace-no {
+  margin-left: auto;
+  font-size: 0.66rem;
+}
+.trace-ok {
+  color: var(--ink);
+}
+.trace-no {
+  color: var(--marker);
+}
+
+.trace-question {
+  margin: 0.75rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  line-height: 1.5;
   color: var(--ink);
 }
 
-/* The one line with a point of view: set as an epigraph under the name. */
-.hero-sub {
-  margin: 0.7rem 0 0;
-  max-width: 30em;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.1rem, 3vw, 1.3rem);
-  line-height: 1.4;
-  color: var(--ink-soft);
+.trace-row {
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+  align-items: start;
+}
+.trace-key {
+  color: var(--marker);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-top: 0.1rem;
+}
+.trace-val {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.hero-lede {
-  margin: 1.35rem 0 0;
-  max-width: 34em;
-  font-size: clamp(1.0625rem, 2.6vw, 1.1875rem);
-  line-height: 1.62;
-  color: var(--ink-soft);
+.trace-passages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: p;
+}
+.trace-passages li {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr) auto auto;
+  gap: 0.45rem;
+  align-items: baseline;
+  counter-increment: p;
+}
+.trace-passages li::before {
+  content: counter(p);
+  color: var(--marker);
+}
+.trace-doc {
+  overflow-wrap: anywhere;
+}
+.trace-page,
+.trace-score {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+/* On a phone the document names are the widest thing in the panel, so the page
+   and score drop under them instead of squeezing the name into a break. */
+@media (max-width: 30rem) {
+  .trace-passages li {
+    grid-template-columns: 1.1rem minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+  .trace-passages li .trace-doc {
+    grid-column: 2;
+  }
+  .trace-passages li .trace-page {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .trace-passages li .trace-score {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+
+.trace-quote {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.trace-match {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.68rem;
 }
 
 /* Facts someone could check: a caption line, not a spec sheet. */
@@ -363,12 +484,6 @@ a:hover {
 .hero-facts a:hover {
   color: var(--ink);
   border-bottom-color: var(--line-strong);
-}
-
-.hero-avail {
-  margin: 1rem 0 0;
-  max-width: 34em;
-  color: var(--body);
 }
 
 /* About under the hero ---------------------------------------------------- */
@@ -908,6 +1023,66 @@ a:hover {
   }
   .skill-row .skill-key {
     padding-top: 0.15rem;
+  }
+}
+
+/* A hero built for a wide screen: the name and the lede hold the left, the
+   trace panel holds the right, and the facts run the full width under both. */
+@media (min-width: 60rem) {
+  /* The home page itself widens, so the hero is a balanced composition on a
+     big screen instead of a narrow column with a wide empty margin beside it.
+     Other pages keep the old measure. */
+  .page:has(.hero) {
+    --page-max: 84rem;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr) clamp(18rem, 26vw, 26rem);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .hero-head {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .hero-body {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .hero-note {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 1.15rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--line-dashed);
+  }
+  .hero-panel {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0.4rem;
+  }
+  .hero-facts {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: 0.95rem;
+    border-top: 1px dashed var(--line-dashed);
+  }
+  .hero .chips {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin-top: 1.2rem;
+  }
+  .hero-lede {
+    max-width: 36em;
+  }
+  .hero-quote-line {
+    max-width: 26em;
+  }
+}
+
+@media (min-width: 80rem) {
+  .hero h1 {
+    font-size: 6.75rem;
   }
 }
 
