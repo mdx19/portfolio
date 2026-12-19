@@ -939,3 +939,13 @@ a:hover {
     transition: none;
   }
 }
+
+/* Compact skills line on the about page -------------------------------- */
+
+.skills--compact {
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+}
+.skills--compact .tech-label {
+  margin-top: 0;
+}
