@@ -231,6 +231,81 @@ a:hover {
   padding: clamp(1.75rem, 4vw, 3.25rem) 0 0;
 }
 
+/* The band across the top of the hero, with his photo straddling its lower
+   edge. Placeholder blocks until the two images arrive. */
+.hero-band {
+  margin: 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.hero-band img {
+  display: block;
+  width: 100%;
+  height: clamp(11rem, 33vw, 30rem);
+  object-fit: cover;
+  object-position: 50% 15%;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.hero-band .ph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(9.5rem, 22vw, 19.75rem);
+  background: var(--bg-hover);
+  border: 1px dashed var(--line-strong);
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--marker);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 44rem) {
+  .hero-band img { object-position: 50% 15%; }
+}
+
+.hero-portrait {
+  width: clamp(6rem, 10.5vw, 10rem);
+  height: clamp(6rem, 10.5vw, 10rem);
+  margin-top: calc(-0.58 * clamp(6rem, 10.5vw, 10rem));
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-raise);
+  box-shadow: 0 0 0 6px var(--bg);
+}
+
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-portrait .ph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-hover);
+  color: var(--marker);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-head {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.hero-head .hero-portrait + h1 {
+  margin-top: clamp(1rem, 2vw, 1.4rem);
+}
+
 /* Reading order on a phone: name, the one-line stance, the lede, the quoted
    line as a note, then the facts and the chips. */
 .hero-head { order: 1; }
@@ -243,6 +318,15 @@ a:hover {
 .hero-body,
 .hero-note {
   min-width: 0;
+}
+
+/* The band carries his portrait, so the 40px mark in the bar would be the same
+   face twice within a thumb's width. */
+.page:has(.hero) .topbar .mark {
+  display: none;
+}
+.page:has(.hero) .topbar {
+  justify-content: flex-end;
 }
 
 /* The name is the biggest thing on the page. */
@@ -1044,15 +1128,15 @@ a:hover {
   }
   .hero-head {
     grid-column: 1 / -1;
-    grid-row: 1;
+    grid-row: 2;
   }
   .hero-body {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 3;
   }
   .hero-note {
     grid-column: 2;
-    grid-row: 2;
+    grid-row: 3;
     margin-top: 1.15rem;
     padding-left: 1.15rem;
     border-left: 1px dashed var(--line-dashed);
@@ -1064,14 +1148,14 @@ a:hover {
   }
   .hero-facts {
     grid-column: 1 / -1;
-    grid-row: 3;
+    grid-row: 4;
     margin-top: clamp(2rem, 4vw, 3rem);
     padding-top: 0.95rem;
     border-top: 1px dashed var(--line-dashed);
   }
   .hero .chips {
     grid-column: 1 / -1;
-    grid-row: 4;
+    grid-row: 5;
     margin-top: 1.2rem;
   }
   .hero-lede {
