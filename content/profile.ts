@@ -2,7 +2,7 @@
 export const hero = {
   greeting: "Hi, I’m Madhav.",
   role: "Aspiring AI Engineer",
-  lede: "Final-year B.Tech IT student at A.D. Patel Institute of Technology (CVM University), graduating June 2027. I build RAG and LLM systems in Python: retrieval pipelines, agentic workflows, and the APIs that serve them. Smart India Hackathon 2025 grand finalist.",
+  lede: "Final-year B.Tech IT student in Surat, 22, graduating June 2027. I work on AI systems, the kind that read a document carefully and then have to answer for what they read. Off the clock it’s kabaddi, FPS games, music on in the background. I can cook as well, and I will take any excuse to mention it.",
 } as const;
 
 /** The About page story. Every sentence is a fact from his own record. */
