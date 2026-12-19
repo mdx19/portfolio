@@ -17,7 +17,7 @@ const WORDS: { text: string; gu?: boolean }[] = [
   { text: "konnichiwa" },
   { text: "ciao" },
 ];
-const STEP = 470;
+const STEP = 400;
 
 let greeted = false;
 
