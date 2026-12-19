@@ -6,11 +6,11 @@ export function HomeAbout() {
   return (
     <section className="section home-about" aria-label="About">
       {homeAbout.paragraphs.map((paragraph) => (
-        <p className="home-about-p" key={paragraph}>
+        <p className="home-about-p" key={paragraph} data-reveal>
           {paragraph}
         </p>
       ))}
-      <Link className="home-about-more" href={homeAbout.moreHref}>
+      <Link data-reveal className="home-about-more" href={homeAbout.moreHref}>
         {homeAbout.moreLabel} <span aria-hidden="true">&#8594;</span>
       </Link>
     </section>

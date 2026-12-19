@@ -4,18 +4,18 @@ import { ArrowUpRight, DownloadIcon, GitHubIcon, LinkedInIcon } from "./Icons";
 export function ContactSection() {
   return (
     <section className="section" id="contact" aria-labelledby="contact-title">
-      <h2 className="section-label" id="contact-title">
+      <h2 className="section-label" id="contact-title" data-reveal>
         Let&rsquo;s Talk
       </h2>
-      <p className="contact-lede">
+      <p className="contact-lede" data-reveal>
         The fastest way to reach me is email. I reply to everything.
       </p>
-      <p className="contact-mail">
+      <p className="contact-mail" data-reveal>
         <a href={`mailto:${site.email}`}>
           {site.email} <ArrowUpRight />
         </a>
       </p>
-      <nav className="chips" aria-label="Contact links">
+      <nav className="chips" aria-label="Contact links" data-reveal>
         <a className="chip" href={site.github} rel="me noopener" target="_blank">
           <GitHubIcon />
           {site.githubLabel}

@@ -20,11 +20,11 @@ export function ListeningCard() {
 
   return (
     <section className="section" aria-labelledby="listening-title">
-      <h2 className="section-label" id="listening-title">
+      <h2 className="section-label" id="listening-title" data-reveal>
         {listening.heading}
       </h2>
 
-      <div className="card listen-card">
+      <div className="card listen-card" data-reveal>
         <div className="listen-head">
           <div className="listen-meta">
             <p className="listen-title">{listening.title}</p>
