@@ -1824,3 +1824,104 @@ a:hover {
   border-color: var(--line-strong);
   color: var(--ink);
 }
+
+/* The hello before the page settles. */
+.hello {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: var(--bg);
+  transition: opacity 220ms ease-out;
+}
+
+.hello--closing {
+  opacity: 0;
+}
+
+.hello-word {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* The contact dock. */
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-raise);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.6);
+  transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 200ms ease;
+}
+
+.dock--in {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.dock a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  color: var(--text-control);
+}
+
+.dock a:hover {
+  background: var(--bg-hover);
+  color: var(--ink);
+}
+
+.dock svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (min-width: 30.0625rem) {
+  .page:has(.dock) {
+    padding-bottom: calc(3.5rem + 4.5rem);
+  }
+}
+
+/* The dock is desktop only: on a phone the hero pills and the contact block
+   already carry the same links, and a floating bar would cover the work. */
+@media (max-width: 30rem) {
+  .dock {
+    display: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .dock {
+    bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.1rem;
+    padding: 0.3rem;
+  }
+  .dock a {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock,
+  .hello {
+    transition: none;
+  }
+}

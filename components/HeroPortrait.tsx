@@ -23,7 +23,7 @@ export function HeroPortrait({ src, alt, shape = "circle" }: { src: string; alt:
     const now = Date.now();
     if (now - lastPop.current < 900) return;
     lastPop.current = now;
-    playSound("pop");
+    playSound("pop", 0.22);
     setCount((n) => n + 1);
     if (clear.current) clearTimeout(clear.current);
     clear.current = setTimeout(() => setCount(0), 1700);
