@@ -1796,33 +1796,57 @@ a:hover {
   }
 }
 
-/* Mute for the site's small sounds. */
-.sound-switch {
+/* The two controls sit after a hairline, as icons rather than as more pills. */
+.nav-divider {
+  align-self: center;
+  width: 1px;
+  height: 1.05rem;
+  margin: 0 0.15rem;
+  background: var(--line-strong);
+  opacity: 0.55;
+}
+
+.nav-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 2.25rem;
+  height: 2.25rem;
   padding: 0;
-  border: 1px dashed var(--line-dashed);
-  border-radius: 6px;
+  border: 0;
+  border-radius: 999px;
   background: transparent;
-  color: var(--text-control);
-  cursor: pointer;
-}
-
-.sound-switch svg {
-  width: 0.95rem;
-  height: 0.95rem;
-}
-
-.sound-switch[data-on="false"] {
   color: var(--muted);
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease;
 }
 
-.sound-switch:hover {
-  border-color: var(--line-strong);
+.nav-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.nav-icon:hover {
   color: var(--ink);
+  background: var(--bg-hover);
+}
+
+.nav-icon[data-on="false"] {
+  color: var(--marker);
+}
+
+@media (max-width: 44rem) {
+  .nav-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .topnav {
+    gap: 0.28rem;
+  }
+  .topnav a {
+    padding: 0.32rem 0.46rem;
+    font-size: 0.62rem;
+  }
 }
 
 /* The hello before the page settles. */
