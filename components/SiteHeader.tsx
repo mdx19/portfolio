@@ -17,11 +17,11 @@ export function SiteHeader() {
 
   return (
     <header className="topbar">
-      <span className="topbar-mono" aria-hidden="true">
+      <Link className="topbar-mono" href="/" aria-label="Madhav Chotaliya, back to home">
         m.
-      </span>
-      <Link className="mark" href="/">
-        <img src="/avatar.webp" alt="Madhav Chotaliya" width={40} height={40} />
+      </Link>
+      <Link className="mark" href="/" aria-label="Madhav Chotaliya, back to home">
+        <img src="/avatar.webp" alt="" width={40} height={40} />
       </Link>
       <nav className="topnav" aria-label="Main">
         {nav.map((item) => (

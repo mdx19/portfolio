@@ -2,6 +2,7 @@ import Link from "next/link";
 import { hero } from "@/content/profile";
 import { site } from "@/content/site";
 import { HeroFactsStrip } from "./HeroFactsStrip";
+import { HeroBand } from "./HeroBand";
 import { HeroPortrait } from "./HeroPortrait";
 
 /**
@@ -20,9 +21,7 @@ import { HeroPortrait } from "./HeroPortrait";
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <figure className="hero-band">
-        <img src="/band.jpg" alt="" />
-      </figure>
+      <HeroBand src="/band.jpg" />
 
       <div className="hero-head">
         <HeroPortrait src="/portrait.jpg" alt="Madhav Chotaliya" shape="square" />
