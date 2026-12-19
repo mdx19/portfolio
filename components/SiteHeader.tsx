@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav, site } from "@/content/site";
+import { ThemeToggle } from "./ThemeToggle";
 
 function isActive(pathname: string, href: string): boolean {
   const path = pathname.replace(/\/+$/, "") || "/";
@@ -31,6 +32,7 @@ export function SiteHeader() {
         <a href={site.resumePath} download>
           Resume
         </a>
+        <ThemeToggle />
       </nav>
     </header>
   );

@@ -8,11 +8,11 @@ export const hero = {
 /** The About page story. Every sentence is a fact from his own record. */
 export const about = {
   title: "About",
-  lede: "Final-year B.Tech IT student in Gujarat. I build RAG and LLM systems in Python, and I like the parts of an AI system you can inspect.",
+  lede: "I build AI systems, and I like the parts of them you can inspect.",
   paragraphs: [
-    "I’m in my final year of a B.Tech in Information Technology at A.D. Patel Institute of Technology (CVM University), graduating June 2027. I build RAG and LLM systems in Python: retrieval pipelines, agentic workflows, and the APIs that serve them. In 2025 I was a grand finalist at Smart India Hackathon.",
-    "From May to August 2026 I was an ML Engineer Trainee at Byteztech in Surat. I built a real-time voice AI agent on LiveKit Agents: streaming speech-to-text in, a LangGraph response layer grounded in company knowledge through RAG, and text-to-speech out, with live captions delivered over WebRTC. Tuning that path for low-latency spoken replies was most of the work.",
-    "The projects on this site are the part of my record I can point at: a RAG playground that runs seven retrieval strategies side by side, a multimodal dementia screen that fuses handwriting with clinical data, and a policy Q&A tool where every answer carries its page number.",
+    "I’m 22, from Surat, in my last year of B.Tech IT. Most of my week goes into AI systems: the kind that read a document carefully and then have to answer for what they read. Off the clock it’s kabaddi, FPS games and music, and I cook, which is the only thing I do that ends with something to eat.",
+    "The degree is a B.Tech in Information Technology at A.D. Patel Institute of Technology (CVM University), finishing in June 2027. What I took from it is a habit of looking at the parts of a system most people skip: the retrieval step, the eval, the mistake the model makes twice. In 2025 I was a grand finalist at Smart India Hackathon.",
+    "In the summer of 2026 I was an ML Engineer Trainee at Byteztech in Surat, working on a real-time voice agent. The problem I kept coming back to was latency, because a second of delay turns a conversation into a walkie-talkie.",
   ],
   contactCta: "Let’s Talk",
 } as const;
