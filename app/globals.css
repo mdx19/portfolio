@@ -2147,16 +2147,20 @@ a.topbar-mono:focus-visible {
   font-size: clamp(2.1rem, 6vw, 3.6rem);
 }
 
-/* The contact dock. */
+/* The contact dock. It sits in the right margin, not across the bottom: the
+   reading column runs the full width of the page, so a centred bar lands on
+   whatever paragraph happens to be at the foot of a short window. Stacked
+   against the right edge it stays out of the column at every desktop width. */
 .dock {
   position: fixed;
-  left: 50%;
+  right: calc(0.75rem + env(safe-area-inset-right, 0px));
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   z-index: 40;
   display: flex;
-  gap: 0.25rem;
-  padding: 0.35rem;
-  transform: translate(-50%, 140%);
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.3rem;
+  transform: translateY(140%);
   opacity: 0;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -2166,7 +2170,7 @@ a.topbar-mono:focus-visible {
 }
 
 .dock--in {
-  transform: translate(-50%, 0);
+  transform: translateY(0);
   opacity: 1;
 }
 
@@ -2193,6 +2197,11 @@ a.topbar-mono:focus-visible {
 @media (min-width: 30.0625rem) {
   .page:has(.dock) {
     padding-bottom: calc(3.5rem + 4.5rem);
+  }
+  /* The dock's lane at the foot of the page: the footer's last line gives up
+     the corner it would otherwise sit in. */
+  .page:has(.dock) .footer-row:last-child {
+    padding-right: 4.25rem;
   }
 }
 
