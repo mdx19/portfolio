@@ -41,6 +41,20 @@ export function WorkB() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+              {/* The card and the detail page already link the repo; the home
+                  list is where a reader decides whether to look, so the code
+                  is reachable from here too without leaving the page. */}
+              <div className="wb-links">
+                <a
+                  className="wb-code"
+                  href={project.codeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.name} source code on GitHub`}
+                >
+                  Code <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </li>
         ))}

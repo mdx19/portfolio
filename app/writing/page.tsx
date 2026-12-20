@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactSection } from "@/components/ContactSection";
 import { PageHead } from "@/components/PageHead";
+import { shareMeta } from "@/content/site";
 import { readingMinutes, posts } from "@/content/writing";
 
 export const metadata: Metadata = {
   title: "Writing",
   description:
     "Notes on the systems I build: what the code does, what it does not, and what I would change next.",
+  ...shareMeta(
+    "Writing — Madhav Chotaliya",
+    "Notes on the systems I build: what the code does, what it does not, and what I would change next.",
+  ),
 };
 
 export default function WritingPage() {

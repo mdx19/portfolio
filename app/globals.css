@@ -1564,6 +1564,38 @@ a:hover {
   }
 }
 
+/* Repo link under the stack pills. Mono and small so it sits below the pills in
+   the hierarchy; the whole row still leads to the project page. */
+.wb-links {
+  margin-top: 0.9rem;
+}
+
+.wb-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  /* 44px tall hit area on touch, without moving the rule under the text. */
+  min-height: 44px;
+  margin: -0.7rem 0;
+  padding: 0 0.1rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line);
+  color: var(--ink-soft);
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.wb-code:hover,
+.wb-code:focus-visible {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
 /* ==========================================================================
    Motion pass
    Reveals, the card lift, the band drift and the portrait word. All of it is

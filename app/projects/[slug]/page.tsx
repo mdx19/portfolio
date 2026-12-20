@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/ContactSection";
 import { ArrowUpRight } from "@/components/Icons";
 import { getProject, projects } from "@/content/projects";
+import { shareMeta } from "@/content/site";
 
 export const dynamicParams = false;
 
@@ -19,7 +20,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return { title: project.name, description: project.tagline };
+  return {
+    title: project.name,
+    description: project.tagline,
+    ...shareMeta(`${project.name} — Madhav Chotaliya`, project.tagline),
+  };
 }
 
 export default async function ProjectPage({

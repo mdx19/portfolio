@@ -3,11 +3,16 @@ import { ContactSection } from "@/components/ContactSection";
 import { PageHead } from "@/components/PageHead";
 import { ProjectCard } from "@/components/ProjectCard";
 import { projects } from "@/content/projects";
+import { shareMeta } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
     "Three projects by Madhav Chotaliya: RAG Arena, Neuro Trace and the Policy Q&A Assistant.",
+  ...shareMeta(
+    "Work — Madhav Chotaliya",
+    "Three projects by Madhav Chotaliya: RAG Arena, Neuro Trace and the Policy Q&A Assistant.",
+  ),
 };
 
 export default function ProjectsPage() {

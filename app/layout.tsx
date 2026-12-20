@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono, Noto_Sans, Noto_Sans_Gujarati } from "next/font/google";
-import { site } from "@/content/site";
+import { shareImage, site, siteUrl } from "@/content/site";
 import { Motion } from "@/components/Motion";
 import { PageTransition } from "@/components/PageTransition";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -34,6 +34,7 @@ const gujarati = Noto_Sans_Gujarati({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: site.title, template: "%s — Madhav Chotaliya" },
   description: site.description,
   icons: { icon: "/favicon.svg" },
@@ -42,6 +43,15 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.ogDescription,
     siteName: site.name,
+    locale: "en_IN",
+    url: siteUrl,
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.ogDescription,
+    images: [shareImage.url],
   },
 };
 
