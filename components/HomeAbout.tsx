@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { homeAbout } from "@/content/profile";
 
-/** The two-paragraph about under the hero, with the link to the full page. */
+/** The about under the hero. Empty now that the About page carries the block. */
 export function HomeAbout() {
+  if (homeAbout.paragraphs.length === 0) return null;
+
   return (
     <section className="section home-about" aria-label="About">
       {homeAbout.paragraphs.map((paragraph) => (
