@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/ContactSection";
 import { shareMeta } from "@/content/site";
 import { getPost, posts, readingMinutes } from "@/content/writing";
+import { SectionLabel } from "@/components/SectionLabel";
 
 export const dynamicParams = false;
 
@@ -55,9 +56,9 @@ export default async function PostPage({
       <article className="section post-body">
         {post.blocks.map((block) =>
           block.kind === "h" ? (
-            <h2 className="section-label post-sub" key={block.text}>
+            <SectionLabel className="post-sub" key={block.text}>
               {block.text}
-            </h2>
+            </SectionLabel>
           ) : (
             <p className="detail-body" key={block.text}>
               {block.text}
