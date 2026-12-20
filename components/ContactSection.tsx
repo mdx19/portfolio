@@ -1,12 +1,13 @@
 import { site } from "@/content/site";
 import { ArrowUpRight, DownloadIcon, GitHubIcon, LinkedInIcon } from "./Icons";
+import { SectionLabel } from "./SectionLabel";
 
 export function ContactSection() {
   return (
     <section className="section" id="contact" aria-labelledby="contact-title">
-      <h2 className="section-label" id="contact-title" data-reveal>
+      <SectionLabel id="contact-title" reveal>
         Let&rsquo;s Talk
-      </h2>
+      </SectionLabel>
       <p className="contact-lede" data-reveal>
         The fastest way to reach me is email. I reply to everything.
       </p>

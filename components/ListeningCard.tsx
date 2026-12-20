@@ -5,6 +5,8 @@
  * for this track and is stored in /public, so the page never calls out to
  * Spotify to render. There is no iframe, no embed chrome and no autoplay.
  */
+import { SectionLabel } from "./SectionLabel";
+
 const TRACK = {
   title: "Stereo Hearts",
   // The card shows the lead artist so the line stays on one row on a phone;
@@ -47,9 +49,9 @@ function SpotifyMark() {
 export function ListeningCard() {
   return (
     <section className="section" aria-labelledby="listening-title">
-      <h2 className="section-label" id="listening-title" data-reveal>
+      <SectionLabel id="listening-title" reveal>
         Listening to
-      </h2>
+      </SectionLabel>
 
       <a
         className="card listen-card"
