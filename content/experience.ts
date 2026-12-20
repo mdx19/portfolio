@@ -33,6 +33,6 @@ export const education: EducationEntry[] = [
     badge: "AD",
     degree: "B.Tech, Information Technology · CVM University",
     dates: "2023 – 2027",
-    note: "Graduating June 2027. CGPA 7.71.",
+    note: "Graduating June 2027. CGPA 7.72.",
   },
 ];
