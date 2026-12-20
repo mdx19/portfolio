@@ -715,6 +715,8 @@ a:hover {
 }
 
 .section-label {
+  /* Positioning context for the SVG copy of the border (see the motion pass). */
+  position: relative;
   display: inline-block;
   margin: 0 0 1.6rem;
   padding: 0.42rem 0.78rem;
@@ -1596,6 +1598,53 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
+/* A row answers the pointer. The name steps right and a hairline draws across
+   the row's own rule, left to right. Both are transforms on boxes that are
+   already there, so the list never moves and nothing animates on its own. */
+.wb-row {
+  position: relative;
+}
+
+.wb-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* Sits on the row's own 1px border rather than beside it. */
+  top: -1px;
+  height: 1px;
+  background: var(--line-strong);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  pointer-events: none;
+}
+
+.wb-name {
+  transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.wb-row:focus-within .wb-name,
+.wb-row[data-live] .wb-name {
+  transform: translateX(4px);
+}
+
+.wb-row:focus-within::after,
+.wb-row[data-live]::after {
+  transform: scaleX(1);
+}
+
+/* Hover is for a real pointer only. On a touch screen :hover sticks after a
+   tap, which would leave a row lit until the next one was touched. */
+@media (hover: hover) and (pointer: fine) {
+  .wb-row:hover .wb-name {
+    transform: translateX(4px);
+  }
+  .wb-row:hover::after {
+    transform: scaleX(1);
+  }
+}
+
 /* ==========================================================================
    Motion pass
    Reveals, the card lift, the band drift and the portrait word. All of it is
@@ -1665,6 +1714,72 @@ a:hover {
   animation: hero-pop 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
 
+/* The section tag's dashed border, drawn on ---------------------------------
+   The tag carries a real CSS border, so it is complete before any script
+   runs. With motion welcome that border is handed to an SVG copy with the same
+   geometry, colour and dash pattern, and the copy is what gets drawn on: a mask
+   sweeps once around the outline and the dashes appear behind it. */
+
+.tag-sketch {
+  display: none;
+  position: absolute;
+  /* The containing block is the tag's padding box, so these are measured from
+     inside the 1px border: half a pixel out on each side puts the stroke
+     exactly where the border was, so the swap changes nothing but the dashes. */
+  left: -0.5px;
+  top: -0.5px;
+  width: calc(100% + 1px);
+  height: calc(100% + 1px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tag-sketch-line {
+  fill: none;
+  stroke: var(--line-dashed);
+  stroke-width: 1;
+  /* The 3/2 dash the browser itself draws for a 1px dashed border. */
+  stroke-dasharray: 3 2;
+}
+
+/* One dash long enough to wrap the whole outline. Sliding it along the path
+   uncovers the dashes in order, from the top-left corner round. */
+.tag-sketch-wipe {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+/* Held shut while the tag is still below the fold: no transition in this
+   state, so closing it happens off screen and without a flicker. */
+.section-label[data-sketch="wait"] .tag-sketch-wipe {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.section-label[data-sketch="draw"] .tag-sketch-wipe {
+  stroke-dasharray: 100;
+  animation: tag-sketch 520ms cubic-bezier(0.33, 0, 0.2, 1) 90ms both;
+}
+
+@keyframes tag-sketch {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-label {
+    border-color: transparent;
+  }
+  .tag-sketch {
+    display: block;
+  }
+}
+
 @keyframes hero-pop {
   0% {
     opacity: 0;
@@ -1696,6 +1811,11 @@ a:hover {
   .card:focus-within {
     transform: none;
     box-shadow: var(--shadow-card);
+    transition: none;
+  }
+  /* The row still answers, it just does it without the travel. */
+  .wb-name,
+  .wb-row::after {
     transition: none;
   }
   .hero-band img {
