@@ -6,6 +6,7 @@ import { SkillsCard } from "@/components/SkillsCard";
 import { education, experience } from "@/content/experience";
 import { about } from "@/content/profile";
 import { shareMeta } from "@/content/site";
+import { SectionLabel } from "@/components/SectionLabel";
 
 export const metadata: Metadata = {
   title: "About",
@@ -19,9 +20,7 @@ export default function AboutPage() {
       <PageHead title={about.title} lede={about.lede} />
 
       <section className="section" aria-labelledby="story-title">
-        <h2 className="section-label" id="story-title">
-          The short version
-        </h2>
+        <SectionLabel id="story-title">The short version</SectionLabel>
         <div>
           {about.paragraphs.map((paragraph) => (
             <p className="detail-body" key={paragraph}>
@@ -32,9 +31,7 @@ export default function AboutPage() {
       </section>
 
       <section className="section" aria-labelledby="experience-title">
-        <h2 className="section-label" id="experience-title">
-          Experience
-        </h2>
+        <SectionLabel id="experience-title">Experience</SectionLabel>
         <div className="cards">
           {experience.map((entry) => (
             <ExperienceCard key={entry.company} entry={entry} />
@@ -43,9 +40,7 @@ export default function AboutPage() {
       </section>
 
       <section className="section" aria-labelledby="education-title">
-        <h2 className="section-label" id="education-title">
-          Education
-        </h2>
+        <SectionLabel id="education-title">Education</SectionLabel>
         <div className="cards">
           {education.map((entry) => (
             <EducationCard key={entry.school} entry={entry} />
@@ -54,9 +49,7 @@ export default function AboutPage() {
       </section>
 
       <section className="section" aria-labelledby="skills-title">
-        <h2 className="section-label" id="skills-title">
-          Skills
-        </h2>
+        <SectionLabel id="skills-title">Skills</SectionLabel>
         <SkillsCard />
       </section>
 

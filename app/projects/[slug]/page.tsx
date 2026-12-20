@@ -5,6 +5,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { ArrowUpRight } from "@/components/Icons";
 import { getProject, projects } from "@/content/projects";
 import { shareMeta } from "@/content/site";
+import { SectionLabel } from "@/components/SectionLabel";
 
 export const dynamicParams = false;
 
@@ -61,17 +62,13 @@ export default async function ProjectPage({
       </header>
 
       <section className="section" aria-labelledby="problem-title">
-        <h2 className="section-label" id="problem-title">
-          The problem
-        </h2>
+        <SectionLabel id="problem-title">The problem</SectionLabel>
         <p className="detail-body">{project.problem}</p>
         <p className="detail-body">{project.summary}</p>
       </section>
 
       <section className="section" aria-labelledby="how-title">
-        <h2 className="section-label" id="how-title">
-          How it works
-        </h2>
+        <SectionLabel id="how-title">How it works</SectionLabel>
         <ol className="detail-steps">
           {project.howItWorks.map((step) => (
             <li key={step}>{step}</li>
@@ -80,9 +77,7 @@ export default async function ProjectPage({
       </section>
 
       <section className="section" aria-labelledby="stack-title">
-        <h2 className="section-label" id="stack-title">
-          Stack
-        </h2>
+        <SectionLabel id="stack-title">Stack</SectionLabel>
         <ul className="pills">
           {project.stack.map((item) => (
             <li key={item}>{item}</li>
