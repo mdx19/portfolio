@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/ContactSection";
+import { shareMeta } from "@/content/site";
 import { getPost, posts, readingMinutes } from "@/content/writing";
 
 export const dynamicParams = false;
@@ -18,7 +19,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return { title: post.title, description: post.summary };
+  return {
+    title: post.title,
+    description: post.summary,
+    ...shareMeta(`${post.title} — Madhav Chotaliya`, post.summary),
+  };
 }
 
 export default async function PostPage({

@@ -5,10 +5,12 @@ import { PageHead } from "@/components/PageHead";
 import { SkillsCard } from "@/components/SkillsCard";
 import { education, experience } from "@/content/experience";
 import { about } from "@/content/profile";
+import { shareMeta } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
   description: about.lede,
+  ...shareMeta(`About — Madhav Chotaliya`, about.lede),
 };
 
 export default function AboutPage() {

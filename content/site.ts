@@ -33,3 +33,42 @@ export const nav: NavItem[] = [
   { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
 ];
+
+/** Absolute site URL. Share images and canonical links need an absolute URL;
+    a relative /og.png is ignored by most previewers. */
+export const siteUrl = "https://madhav-chotaliya.vercel.app";
+
+/** The share card in public/og.png: 1200x630, the size LinkedIn and WhatsApp
+    both crop from. Rendered from the site's own type and art. */
+export const shareImage = {
+  url: `${siteUrl}/og.png`,
+  width: 1200,
+  height: 630,
+  alt: "Madhav Chotaliya, AI/ML engineer in Surat, India",
+};
+
+/**
+ * Open Graph and Twitter fields every page repeats. Next replaces a parent's
+ * whole openGraph object when a child sets one, so a page that only sets a
+ * title would otherwise lose the card; passing both here keeps og:image,
+ * og:title, og:description and twitter:card on every page.
+ */
+export function shareMeta(title: string, description: string) {
+  return {
+    openGraph: {
+      type: "website" as const,
+      title,
+      description,
+      siteName: site.name,
+      locale: "en_IN",
+      url: siteUrl,
+      images: [shareImage],
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images: [shareImage.url],
+    },
+  };
+}
